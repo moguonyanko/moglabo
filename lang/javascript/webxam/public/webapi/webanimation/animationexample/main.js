@@ -4,8 +4,8 @@ const imageTumbling = [
 ]
 
 const imageTiming = {
-  duration: 700,
-  // Infinityにするとfinishイベントが発火しない。
+  duration: 500,
+  // iterationsで指定した回数のアニメーションが完了しないとfinishイベントが発火しない。
   // iterations: Infinity,
   iterations: 1,
   fill: 'forwards'
@@ -49,7 +49,7 @@ const chainAnimation = element => {
   // })
 }
 
-const sequencialDoAnimation = async () => {
+const sequencialDoAnimation = async repeatCount => {
   // コールバックの連鎖
   // const animation1 = image1.animate(imageTumbling, imageTiming)
   // animation1.addEventListener('finish', () => {
@@ -67,9 +67,11 @@ const sequencialDoAnimation = async () => {
   
   // async/await
   try {
-    await chainAnimation(image1)
-    await chainAnimation(image2)
-    await chainAnimation(image3)
+    for (let count = 0; count < repeatCount; count++) {
+      await chainAnimation(image1)
+      await chainAnimation(image2)
+      await chainAnimation(image3)
+    }
   } catch (err) {
     alert(err.message)
   }
@@ -77,4 +79,7 @@ const sequencialDoAnimation = async () => {
 
 // allDoAnimation()
 
-await sequencialDoAnimation()
+await sequencialDoAnimation(5)
+
+// setIntervalを使うと2回目以降の開始が遅くなる。
+// setInterval(sequencialDoAnimation, 1500)
