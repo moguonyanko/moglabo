@@ -32,14 +32,21 @@ const allDoAnimation = () => {
 }
 
 const chainAnimation = element => {
-  return new Promise((resolve, reject) => {
-    if (!element) {
-      reject('Invalid image')
-    }
-    element.animate(imageTumbling, imageTiming).addEventListener('finish', () => {
-      resolve()
-    })
-  })
+  if (!element) {
+    return Promise.reject('Invalid image')
+  }
+  // finishedプロパティにはアニメーション終了後にPromiseが設定される。
+  return element.animate(imageTumbling, imageTiming).finished
+
+  // finishイベントを使う場合
+  // return new Promise((resolve, reject) => {
+  //   if (!element) {
+  //     reject('Invalid image')
+  //   }
+  //   element.animate(imageTumbling, imageTiming).addEventListener('finish', () => {
+  //     resolve()
+  //   })
+  // })
 }
 
 const sequencialDoAnimation = async () => {
