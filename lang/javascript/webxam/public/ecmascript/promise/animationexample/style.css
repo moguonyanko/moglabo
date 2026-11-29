@@ -1,13 +1,11 @@
 @charset "UTF-8";
 
-body {
-  background: #6c373f;
-  display: flex;
-  justify-content: center;
-}
-
-#alice-container {
-  width: 90vh;
+#image-container {
+  /* TODO: 中央揃えの方法が古い。 */
+  margin-left: auto;
+  margin-right: auto;
+  /* 表示されている高さに全ての画像が収まるようにしている。 */
+  width: 80vh;
   display: grid;
   place-items: center;
   grid-template-areas:
@@ -16,14 +14,14 @@ body {
     ". . a3";
 }
 
-#alice1 {
+#image1 {
   grid-area: a1;
 }
 
-#alice2 {
+#image2 {
   grid-area: a2;
 }
 
-#alice3 {
+#image3 {
   grid-area: a3;
 }
