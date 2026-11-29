@@ -1,9 +1,9 @@
-const aliceTumbling = [
+const imageTumbling = [
   { transform: 'rotate(0) scale(1)' },
   { transform: 'rotate(360deg) scale(0)' }
 ]
 
-const aliceTiming = {
+const imageTiming = {
   duration: 700,
   // Infinityにするとfinishイベントが発火しない。
   // iterations: Infinity,
@@ -13,40 +13,46 @@ const aliceTiming = {
 
 const doAnimation = element => {
   return new Promise((resolve, reject) => {
-    element.animate(aliceTumbling, aliceTiming)
+    element.animate(imageTumbling, imageTiming)
     resolve()
   })
 }
 
-const alice1 = document.querySelector("#image1")
-const alice2 = document.querySelector("#image2")
-const alice3 = document.querySelector("#image3")
+const image1 = document.querySelector("#image1")
+const image2 = document.querySelector("#image2")
+const image3 = document.querySelector("#image3")
 
+/**
+ * 全ての画像が同時にアニメーションされる。
+ */
 const allDoAnimation = () => {
-  alice1.animate(aliceTumbling, aliceTiming)
-  alice2.animate(aliceTumbling, aliceTiming)
-  alice3.animate(aliceTumbling, aliceTiming)
+  image1.animate(imageTumbling, imageTiming)
+  image2.animate(imageTumbling, imageTiming)
+  image3.animate(imageTumbling, imageTiming)
 }
 
-const chainAnimation = (animation, func) => {
+const chainAnimation = element => {
   return new Promise((resolve, reject) => {
-
-  animation.addEventListener('finish', () => {
-
+    element.animate(imageTumbling, imageTiming).addEventListener('finish', () => {
+      resolve()
+    })
   })
-    
-  })   
 }
 
 const sequencialDoAnimation = () => {
-  const animation1 = alice1.animate(aliceTumbling, aliceTiming)
-  animation1.addEventListener('finish', () => {
-    const animation2 = alice2.animate(aliceTumbling, aliceTiming)
-    animation2.addEventListener('finish', () => {
-      const animation3 = alice3.animate(aliceTumbling, aliceTiming)
+  // コールバックの連鎖
+  // const animation1 = image1.animate(imageTumbling, imageTiming)
+  // animation1.addEventListener('finish', () => {
+  //   const animation2 = image2.animate(imageTumbling, imageTiming)
+  //   animation2.addEventListener('finish', () => {
+  //     const animation3 = image3.animate(imageTumbling, imageTiming)
+  //   })
+  // })
 
-    })
-  })
+  // Promiseの連鎖に変えると以下のようになる。
+  chainAnimation(image1)
+    .then(() => chainAnimation(image2))
+    .then(() => chainAnimation(image3))
 }
 
 // allDoAnimation()
