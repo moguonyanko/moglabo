@@ -33,13 +33,16 @@ const allDoAnimation = () => {
 
 const chainAnimation = element => {
   return new Promise((resolve, reject) => {
+    if (!element) {
+      reject('Invalid image')
+    }
     element.animate(imageTumbling, imageTiming).addEventListener('finish', () => {
       resolve()
     })
   })
 }
 
-const sequencialDoAnimation = () => {
+const sequencialDoAnimation = async () => {
   // コールバックの連鎖
   // const animation1 = image1.animate(imageTumbling, imageTiming)
   // animation1.addEventListener('finish', () => {
@@ -49,12 +52,22 @@ const sequencialDoAnimation = () => {
   //   })
   // })
 
-  // Promiseの連鎖に変えると以下のようになる。
-  chainAnimation(image1)
-    .then(() => chainAnimation(image2))
-    .then(() => chainAnimation(image3))
+  // Promiseの連鎖
+  // chainAnimation(image1)
+  //   .then(() => chainAnimation(image2))
+  //   .then(() => chainAnimation(image3))
+  //   .catch(err => alert(err.meassge))
+  
+  // async/await
+  try {
+    await chainAnimation(image1)
+    await chainAnimation(image2)
+    await chainAnimation(image3)
+  } catch (err) {
+    alert(err.message)
+  }
 }
 
 // allDoAnimation()
 
-sequencialDoAnimation()
+await sequencialDoAnimation()
