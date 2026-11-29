@@ -1,9 +1,13 @@
 @charset "UTF-8";
 
+/* 画像表示要素の中央揃え */
+main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 #image-container {
-  /* TODO: 中央揃えの方法が古い。 */
-  margin-left: auto;
-  margin-right: auto;
   /* 表示されている高さに全ての画像が収まるようにしている。 */
   width: 80vh;
   display: grid;

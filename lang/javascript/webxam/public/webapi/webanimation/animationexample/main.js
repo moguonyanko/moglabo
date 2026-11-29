@@ -4,7 +4,7 @@ const imageTumbling = [
 ]
 
 const imageTiming = {
-  duration: 500,
+  duration: 750,
   // iterationsで指定した回数のアニメーションが完了しないとfinishイベントが発火しない。
   // iterations: Infinity,
   iterations: 1,
