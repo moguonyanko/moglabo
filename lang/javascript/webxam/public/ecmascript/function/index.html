@@ -22,21 +22,22 @@
         <h3>平方根</h3>
         <label>入力値<input id="fixed-point-source" type="number" min="1" max="100" value="5" /></label>
         <section>
-          <h4>不動点探索の抽象化なし</h4>
+          <h4>一般化されていない不動点探索</h4>
           <div>
             <button data-event-listener="onSqrtByAverage">平均緩和法</button>
             <button data-event-listener="onSqrtByNewton">Newton法</button>
           </div>
         </section>
         <section>
-          <h4>不動点探索の抽象化あり</h4>
+          <h4>一般化された不動点探索</h4>
           <div>
             <button data-event-listener="onSqrtByAverageWithFixedPointOfTransform">平均緩和法</button>
             <button data-event-listener="onSqrtByNewtonWithFixedPointOfTransform">Newton法</button>
           </div>
         </section>
       </section>
-      <section>
+      <!-- 平方根の話に絞るため無効化する。 -->
+      <section class="desabled">
         <h3>動作確認用</h3>
         </div>
         <button data-event-listener="onCubeByAverage">立方根</button>

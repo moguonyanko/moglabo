@@ -1,15 +1,18 @@
 /**
- * @fileoverview 関数の振る舞い調査用スクリプト
+ * @fileoverview 関数の振る舞いを調べて結果をページに表示するためのスクリプト
  */
 
 import {
   mySqrtByAverage,
   myCubeByAverage,
+  mySqrtByAverageWithFixedOfTransform
+} from './average.js'
+
+import {
   derivative,
   newtonMethod,
-  mySqrtByAverageWithFixedOfTransform,
   mySqrtByNewtonWithFixedOfTransform
-} from './fixedpoint.js'
+} from './newton.js'
 
 const displayFixedPointCalcResult = fixedPointFunc => {
   const source = document.getElementById('fixed-point-source').value
